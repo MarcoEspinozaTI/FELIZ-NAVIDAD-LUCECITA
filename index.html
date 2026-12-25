@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Navidad Lucecita 🎄</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden; cursor: pointer;
+      background: radial-gradient(circle at 50% 46%, #240f3b 0%, #0f051c 48%, #040108 100%);
+      font-family: 'Cinzel', Georgia, serif;
+    }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    .texto-sup {
+      position: fixed; top: 14%; width: 100%; text-align: center;
+      font-size: clamp(0.6rem, 1.9vw, 0.82rem); letter-spacing: 3.2px;
+      color: rgba(235, 205, 255, 0.85); text-shadow: 0 0 10px rgba(190, 110, 255, 0.8);
+      z-index: 10; pointer-events: none; transition: opacity 1s ease;
+    }
+    .centro {
+      position: fixed; left: 50%; top: 47%; transform: translate(-50%, -50%);
+      width: min(76vw, 340px); height: min(76vw, 340px);
+      display: flex; justify-content: center; align-items: center; text-align: center;
+      z-index: 10; pointer-events: none;
+    }
+    .slide {
+      position: absolute; opacity: 0; transform: scale(0.88);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .activo { opacity: 1; transform: scale(1); }
+    .t1 {
+      font-size: clamp(1.2rem, 3.6vw, 1.85rem); letter-spacing: 3px; color: #f8eeff;
+      text-shadow: 0 0 10px rgba(240, 195, 255, 0.95), 0 0 22px rgba(185, 105, 255, 0.8);
+      margin-bottom: 8px;
+    }
+    .s1 {
+      font-family: 'Great Vibes', cursive; font-size: clamp(1.35rem, 3.6vw, 1.95rem);
+      color: #e4c6ff; text-shadow: 0 0 10px rgba(215, 160, 255, 0.85);
+    }
+    .t2 {
+      font-size: clamp(0.95rem, 2.9vw, 1.35rem); letter-spacing: 2.2px; line-height: 1.5;
+      color: #fff; text-shadow: 0 0 10px rgba(240, 195, 255, 0.95), 0 0 22px rgba(185, 105, 255, 0.8);
+      margin-bottom: 8px;
+    }
+    .s2 {
+      font-size: clamp(0.65rem, 2vw, 0.85rem); letter-spacing: 2.5px;
+      color: #e8d0ff; text-shadow: 0 0 8px rgba(215, 160, 255, 0.8);
+    }
+    .t-nav {
+      font-family: 'Great Vibes', cursive; font-size: clamp(1.85rem, 4.8vw, 2.6rem);
+      color: #ffe9a8; text-shadow: 0 0 12px rgba(255, 215, 120, 0.95), 0 0 25px rgba(200, 115, 255, 0.8);
+      margin-bottom: 6px;
+    }
+    .circulo {
+      width: clamp(130px, 34vw, 175px); height: clamp(130px, 34vw, 175px);
+      border-radius: 50%; overflow: hidden; border: 2px solid rgba(245, 215, 255, 0.85);
+      box-shadow: 0 0 22px rgba(200, 120, 255, 0.9), 0 0 45px rgba(155, 65, 240, 0.65);
+      background: #1a092b; display: flex; justify-content: center; align-items: center;
+    }
+    .circulo video, .circulo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .arbol {
+      border-color: rgba(255, 225, 145, 0.9);
+      box-shadow: 0 0 24px rgba(255, 205, 110, 0.8), 0 0 48px rgba(165, 75, 245, 0.7);
+      background: radial-gradient(circle at 50% 60%, #26113d 0%, #0b0314 100%);
+    }
+    .arbol svg { width: 82%; height: 82%; }
+    .luz { animation: parpadeo 1.4s infinite alternate ease-in-out; }
+    @keyframes parpadeo { from { opacity: 0.35; transform: scale(0.85); } to { opacity: 1; transform: scale(1.15); } }
+    .aviso-musica {
+      position: fixed; bottom: 22px; width: 100%; text-align: center; z-index: 20;
+      font-size: clamp(0.65rem, 2vw, 0.8rem); letter-spacing: 2.5px;
+      color: rgba(240, 215, 255, 0.85); text-shadow: 0 0 10px rgba(190, 110, 255, 0.9);
+      pointer-events: none; transition: opacity 0.8s ease;
+      animation: latirAviso 1.8s infinite alternate ease-in-out;
+    }
+    @keyframes latirAviso { from { opacity: 0.45; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="texto-sup" id="txtIntro">♥ LA LUZ DE MIS OJOS ♥</div>
+  <div class="centro" id="box">
+    <div class="slide" data-s="0"><div class="t1">TÚ &amp; YO</div><div class="s1">I Love You</div></div>
+    <!-- <div class="slide" data-s="1"><div class="circulo"><video src="LuzComoUnaFlor.mp4" autoplay loop muted playsinline></video></div></div>  -->
+    <div class="slide" data-s="1"><div class="circulo"><img src="Luz.jpeg" alt="Nosotros"></div></div> 
+    <!--<div class="slide" data-s="2"><div class="t2">ERES MI MEJOR REGALO</div><div class="s2">EN ESTA NAVIDAD ♥</div></div>-->
+    <div class="slide" data-s="2"><div class="t2">ERES MI LUGAR FAVORITO</div><div class="s2">EN TODO EL UNIVERSO ♥</div></div>
+    <div class="slide" data-s="3">
+      <div class="circulo arbol">
+        <svg viewBox="0 0 120 120">
+          <rect x="53" y="92" width="14" height="14" rx="2" fill="#6b4226"/>
+          <polygon points="60,22 34,54 86,54" fill="#238a5e"/><polygon points="60,38 28,74 92,74" fill="#1d7550"/><polygon points="60,55 22,94 98,94" fill="#15593c"/>
+          <path d="M43,46 Q60,54 77,46 M35,66 Q60,76 85,66 M28,86 Q60,96 92,86" fill="none" stroke="rgba(255,230,150,0.75)" stroke-width="1.5" stroke-dasharray="2,3"/>
+          <circle class="luz" cx="52" cy="44" r="2.6" fill="#ffd966"/><circle class="luz" style="animation-delay:0.4s" cx="68" cy="48" r="2.6" fill="#ff85c0"/>
+          <circle class="luz" style="animation-delay:0.8s" cx="44" cy="64" r="2.8" fill="#d99bff"/><circle class="luz" style="animation-delay:0.2s" cx="61" cy="62" r="2.8" fill="#ffd966"/>
+          <circle class="luz" style="animation-delay:1s" cx="76" cy="68" r="2.6" fill="#7ce8ff"/><circle class="luz" style="animation-delay:0.5s" cx="38" cy="84" r="3" fill="#ff85c0"/>
+          <circle class="luz" style="animation-delay:1.1s" cx="55" cy="82" r="2.8" fill="#7ce8ff"/><circle class="luz" style="animation-delay:0.3s" cx="71" cy="86" r="3" fill="#ffd966"/>
+          <circle class="luz" style="animation-delay:0.7s" cx="84" cy="83" r="2.6" fill="#d99bff"/>
+          <polygon points="60,9 62.6,15.2 69.2,15.7 64.1,20 65.7,26.5 60,23 54.3,26.5 55.9,20 50.8,15.7 57.4,15.2" fill="#ffe680"/>
+        </svg>
+      </div>
+    </div>
+    <!--<div class="slide" data-s="4"><div class="t-nav">Feliz Navidad</div><div class="s2">TE AMO HASTA LAS ESTRELLAS ✨</div></div> -->
+    <div class="slide" data-s="4"><div class="t-nav">Feliz Navidad</div><div class="s2">TE AMO MI LUCECITA TIERNA ♥✨</div></div>
+  </div>
+  <div class="aviso-musica" id="avisoMusica">♪ TOCA LA PANTALLA PARA ESCUCHAR ♪</div>
+  <audio id="musica" src="LucesDeNavidad.mp3" loop preload="auto"></audio>
+
+
+  <script>
+    const musica = document.getElementById('musica');
+    const avisoMusica = document.getElementById('avisoMusica');
+
+    function controlarMusica() {
+      if (musica.paused) {
+        musica.play().then(() => {
+          avisoMusica.style.opacity = '0';
+        }).catch(() => {});
+      } else {
+        musica.pause();
+        avisoMusica.textContent = '♪ TOCA PARA REANUDAR ♪';
+        avisoMusica.style.opacity = '0.85';
+      }
+    }
+    window.addEventListener('click', controlarMusica);
+    window.addEventListener('touchstart', controlarMusica, { passive: true });
+
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const box = document.getElementById('box');
+    const txtIntro = document.getElementById('txtIntro');
+    const slides = document.querySelectorAll('[data-s]');
+    let w, h;
+
+    function res() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', res);
+    res();
+
+    const sp = document.createElement('canvas');
+    sp.width = 16; sp.height = 16;
+    const sctx = sp.getContext('2d');
+    const g = sctx.createRadialGradient(8, 8, 0, 8, 8, 8);
+    g.addColorStop(0, '#fff');
+    g.addColorStop(0.28, 'rgba(238,205,255,0.95)');
+    g.addColorStop(0.6, 'rgba(180,95,255,0.45)');
+    g.addColorStop(1, 'rgba(90,20,160,0)');
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, 16, 16);
+
+    const est = Array.from({ length: 280 }, () => ({
+      x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2,
+      z: Math.random() * 1.5 + 0.05, f: Math.random() * 6.28
+    }));
+
+    const fug = [];
+    function addFug() {
+      fug.push({
+        x: Math.random() * w * 0.9, y: Math.random() * h * 0.35,
+        vx: 180 + Math.random() * 220, vy: 160 + Math.random() * 200,
+        l: 75 + Math.random() * 60, v: 0, mv: 1.1 + Math.random() * 0.5
+      });
+    }
+
+    function corazon(t) {
+      return {
+        x: 16 * Math.pow(Math.sin(t), 3),
+        y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))
+      };
+    }
+
+    function rutaIntro(cx, cy, esc) {
+      const pts = [], ep = esc * 0.36, by = cy + 2.5 * esc;
+      const ix = cx - Math.min(w * 0.44, 18 * esc), fx = cx + Math.min(w * 0.44, 18 * esc), al = cx - ix;
+      for (let i = 0; i <= 130; i++) {
+        const u = i / 130, x = ix + u * al;
+        let off = 0;
+        if (u > 0.25 && u < 0.35) off = -Math.sin(((u - 0.25) / 0.1) * 3.14) * 0.7 * esc;
+        else if (u >= 0.38 && u < 0.42) off = Math.sin(((u - 0.38) / 0.04) * 3.14) * 0.9 * esc;
+        else if (u >= 0.42 && u < 0.5) off = -Math.sin(((u - 0.42) / 0.08) * 3.14) * 5.2 * esc;
+        else if (u >= 0.5 && u < 0.55) off = Math.sin(((u - 0.5) / 0.05) * 3.14) * 2 * esc;
+        else if (u >= 0.6 && u < 0.72) off = -Math.sin(((u - 0.6) / 0.12) * 3.14) * 1.1 * esc;
+        pts.push({ x, y: by + off });
+      }
+      const cpy = by - 12 * ep;
+      for (let i = 0; i <= 180; i++) {
+        const t = 3.1416 - (i / 180) * 6.2832, p = corazon(t);
+        pts.push({ x: cx + p.x * ep, y: cpy + p.y * ep });
+      }
+      for (let i = 1; i <= 110; i++) {
+        const u = i / 110, x = cx + u * (fx - cx);
+        let off = 0;
+        if (u > 0.18 && u < 0.34) off = -Math.sin(((u - 0.18) / 0.16) * 3.14) * 0.85 * esc;
+        pts.push({ x, y: by + off });
+      }
+      return pts;
+    }
+
+    const parts = [];
+    for (let i = 0; i < 1450; i++) {
+      const t = Math.random() * 6.2832, p = corazon(t);
+      const d = (Math.random() - 0.5) * (Math.random() * 2.1), a = Math.atan2(p.y, p.x);
+      const ea = Math.random() * 6.2832, ed = 5 + Math.random() * 19;
+      parts.push({
+        sx: p.x * 0.36, sy: p.y * 0.36 - 1.8,
+        bx: p.x + Math.cos(a) * d, by: p.y + Math.sin(a) * d,
+        ex: Math.cos(ea) * ed, ey: Math.sin(ea) * ed,
+        sz: 2.2 + Math.random() * 4.8, f: Math.random() * 6.28,
+        vel: 2 + Math.random() * 3.5, vib: 0.1 + Math.random() * 0.25
+      });
+    }
+
+    function latido(s) {
+      const c = s % 1.15;
+      if (c < 0.18) return 1 + Math.sin((c / 0.18) * 3.14) * 0.1;
+      if (c >= 0.24 && c < 0.4) return 1 + Math.sin(((c - 0.24) / 0.16) * 3.14) * 0.06;
+      return 1;
+    }
+
+    let ini = null, ult = performance.now(), paso = -1;
+    function loop(now) {
+      requestAnimationFrame(loop);
+      if (!ini) ini = now;
+      const dt = Math.min(0.05, (now - ult) / 1000);
+      ult = now;
+      const t = (now - ini) * 0.001;
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2, cy = h * 0.47, esc = Math.min(w, h) / 42;
+      const vv = t >= 4.5 ? 0.28 : 0.04;
+
+      ctx.globalCompositeOperation = 'lighter';
+      for (const e of est) {
+        e.z -= vv * dt;
+        if (e.z <= 0.02) { e.x = (Math.random() - 0.5) * 2; e.y = (Math.random() - 0.5) * 2; e.z = 1.5; }
+        const sx = cx + (e.x / e.z) * (w * 0.45), sy = cy + (e.y / e.z) * (h * 0.45);
+        const sz = Math.max(1, (1 - e.z / 1.5) * 7.5);
+        ctx.globalAlpha = Math.min(1, (1.5 - e.z) * 1.1) * (0.65 + 0.35 * Math.sin(t * 3 + e.f));
+        ctx.drawImage(sp, sx - sz / 2, sy - sz / 2, sz, sz);
+      }
+
+      if (t < 3.9) {
+        const r = rutaIntro(cx, cy, esc), u = Math.min(1, t / 3.8);
+        const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        const lim = Math.floor(ease * (r.length - 1));
+        const ff = t > 3.4 ? Math.max(0, 1 - (t - 3.4) / 0.5) : 1;
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (let i = 1; i <= lim; i++) {
+          const c = Math.max(0, 1 - (lim - i) / 220) * ff;
+          if (c <= 0) continue;
+          ctx.strokeStyle = `rgba(225,175,255,${c * 0.85})`;
+          ctx.lineWidth = 1.4 + c * 1.1;
+          ctx.beginPath(); ctx.moveTo(r[i - 1].x, r[i - 1].y); ctx.lineTo(r[i].x, r[i].y); ctx.stroke();
+        }
+        const p = r[lim];
+        ctx.globalAlpha = ff;
+        ctx.drawImage(sp, p.x - 13, p.y - 13, 26, 26);
+        ctx.restore();
+        return;
+      }
+
+      txtIntro.style.opacity = '0';
+      const tp = t - 3.9;
+      let xf = 0, ef = 0;
+      if (tp < 1.9) {
+        const p = tp / 1.9;
+        if (p < 0.45) ef = Math.sin((p / 0.45) * 1.5708);
+        else { const k = (p - 0.45) / 0.55; ef = 1 - k; xf = k; }
+      } else xf = 1;
+
+      const lat = tp >= 1.9 ? latido(tp - 1.9) : 1;
+      if (tp > 1.7) {
+        // Segundos por escena: [0: Tú & Yo, 1: Tu Video, 2: Frase Navidad, 3: Árbol, 4: Feliz Navidad]
+        const tiempos = [3.5, 3.5, 3.5, 2.0, 4.5];
+        const totalCiclo = tiempos.reduce((a, b) => a + b, 0);
+        let tCiclo = (tp - 1.7) % totalCiclo;
+        let nv = 0;
+
+        for (let i = 0; i < tiempos.length; i++) {
+          if (tCiclo < tiempos[i]) { nv = i; break; }
+          tCiclo -= tiempos[i];
+        }
+
+        if (nv !== paso) {
+          paso = nv;
+          slides.forEach((el, idx) => el.classList.toggle('activo', idx === paso));
+          const vid = slides[paso].querySelector('video');
+          if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
+        }
+      }
+      box.style.transform = `translate(-50%,-50%) scale(${1 + (lat - 1) * 0.65})`;
+
+      ctx.globalCompositeOperation = 'source-over';
+      const neb = ctx.createRadialGradient(cx, cy, esc * 2, cx, cy, esc * 22 * lat);
+      neb.addColorStop(0, `rgba(170,95,240,${0.22 * xf})`);
+      neb.addColorStop(0.55, `rgba(95,35,160,${0.1 * xf})`);
+      neb.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = neb; ctx.fillRect(0, 0, w, h);
+
+      ctx.globalCompositeOperation = 'lighter';
+      if (tp > 1.6 && Math.random() < 0.025 && fug.length < 4) addFug();
+      for (let i = fug.length - 1; i >= 0; i--) {
+        const f = fug[i]; f.v += dt;
+        if (f.v >= f.mv) { fug.splice(i, 1); continue; }
+        f.x += f.vx * dt; f.y += f.vy * dt;
+        const a = Math.sin((f.v / f.mv) * 3.1416), ang = Math.atan2(f.vy, f.vx);
+        const cx2 = f.x - Math.cos(ang) * f.l, cy2 = f.y - Math.sin(ang) * f.l;
+        const gc = ctx.createLinearGradient(f.x, f.y, cx2, cy2);
+        gc.addColorStop(0, `rgba(255,240,255,${a})`); gc.addColorStop(1, 'rgba(180,100,255,0)');
+        ctx.globalAlpha = a; ctx.strokeStyle = gc; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(cx2, cy2); ctx.stroke();
+        ctx.drawImage(sp, f.x - 7, f.y - 7, 14, 14);
+      }
+
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        const bx = p.sx * (1 - xf) + p.bx * xf;
+        const by = p.sy * (1 - xf) + p.by * xf;
+        const xa = bx * (1 - ef) + p.ex * ef;
+        const ya = by * (1 - ef) + p.ey * ef;
+        const px = cx + (xa + Math.cos(t * p.vel + p.f) * p.vib) * esc * lat;
+        const py = cy + (ya + Math.sin(t * p.vel + p.f) * p.vib) * esc * lat;
+        const d = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * p.vel + p.f));
+        const sz = p.sz * (esc / 16) * (0.85 + (lat - 1) * 2.5);
+        ctx.globalAlpha = d;
+        ctx.drawImage(sp, px - sz / 2, py - sz / 2, sz, sz);
+      }
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
